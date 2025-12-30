@@ -1,4 +1,4 @@
-import type { EnhancedMetadata } from "@/lib/plex-activities";
+import type { EnhancedMetadata } from "@/lib/plex-sessions";
 import {
 	SiApple,
 	SiAppletv,
@@ -8,7 +8,7 @@ import {
 import { Clock, Film, PauseCircle, PlayCircle, Tv } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
-const PLEX_BASE_URL = "http://192.168.68.72:32400";
+const serverURL = import.meta.env?.VITE_PLEX_SERVER_URL as string;
 
 function getPlayerIcon(title: string) {
 	const baseClass = "w-6 h-6 text-gray-400";
@@ -62,7 +62,7 @@ export function Session(session: EnhancedMetadata) {
 
 	const { accessToken: token } = useAuth();
 	const artUrl = session.art
-		? `${PLEX_BASE_URL}${session.art}?X-Plex-Token=${token}`
+		? `${serverURL}${session.art}?X-Plex-Token=${token}`
 		: null;
 
 	return (

@@ -1,5 +1,5 @@
 import { useAuth } from "@/lib/auth-context";
-import { sessionsQuery } from "@/lib/plex-activities";
+import { sessionsQuery } from "@/lib/plex-sessions";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader } from "lucide-react";
@@ -30,16 +30,6 @@ function NowPlayingPage() {
 					<Session key={session.key} {...session} />
 				))}
 			</div>
-			<details className="mt-8">
-				<summary className="cursor-pointer text-xs text-cyan-300 select-none">
-					Show raw session JSON
-				</summary>
-				<div className="w-full overflow-x-auto">
-					<pre className="text-white text-xs bg-gray-800 p-2 rounded-lg w-full block wrap-break-word whitespace-pre-wrap mt-2">
-						{JSON.stringify(sessions, null, 2)}
-					</pre>
-				</div>
-			</details>
 		</div>
 	);
 }

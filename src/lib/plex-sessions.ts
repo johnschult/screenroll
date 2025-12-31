@@ -2,27 +2,40 @@ import { PlexAPI } from "@lukehagar/plexjs";
 import type { Metadata } from "@lukehagar/plexjs/sdk/models/operations";
 import { queryOptions } from "@tanstack/react-query";
 
+// convert integer to Mbps for example 23 Mbps from 23634
+export function formatBandwidth(bandwidth: number): string {
+	const mbps = bandwidth / 1024;
+	return `${mbps.toFixed()} Mbps`;
+}
+
 export interface PlexUser {
-	id?: number;
-	title?: string;
-	thumb?: string;
+	id: number;
+	title: string;
+	thumb: string;
 }
 
 export interface PlexPlayer {
-	address?: string;
-	device?: string;
-	platform?: string;
-	state?: "playing" | "paused" | "buffering";
-	title?: string;
-	product?: string;
-	local?: boolean;
-	userID?: number;
+	address: string;
+	device: string;
+	platform: string;
+	state: "playing" | "paused" | "buffering";
+	title: string;
+	product: string;
+	local: boolean;
+	userID: number;
 }
 
-export interface EnhancedMetadata extends Metadata {
-	User?: PlexUser;
-	Player?: PlexPlayer;
+export interface PlexSession {
+	bandwidth: number;
+	location: string;
 }
+export interface EnhancedMetadata extends Metadata {
+	User: PlexUser;
+	Player: PlexPlayer;
+	Session: PlexSession;
+}
+
+// e6beb07e-0a5a-45d1-8662-c4a17cb84b07
 
 async function fetchPlexSessions(token: string): Promise<EnhancedMetadata[]> {
 	const serverURL = import.meta.env?.VITE_PLEX_SERVER_URL as string;

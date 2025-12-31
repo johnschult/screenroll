@@ -1,6 +1,7 @@
+import { SiPlex } from "@icons-pack/react-simple-icons";
 import { Link } from "@tanstack/react-router";
 import { Clapperboard, Image, LogOut, Menu, Settings, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../lib/auth-context";
 import { plexLoginFlow } from "../lib/plex-auth";
 import PlexChevron from "./PlexChevron";
@@ -9,6 +10,22 @@ export default function Header() {
 	const { isAuthenticated, user, logout, login, isLoading } = useAuth();
 	const [isOpen, setIsOpen] = useState(false);
 	const [isLoadingPlex, setIsLoadingPlex] = useState(false);
+	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+	const dropdownRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (!isDropdownOpen) return;
+		function handleClick(e: MouseEvent) {
+			if (
+				dropdownRef.current &&
+				!dropdownRef.current.contains(e.target as Node)
+			) {
+				setIsDropdownOpen(false);
+			}
+		}
+		document.addEventListener("mousedown", handleClick);
+		return () => document.removeEventListener("mousedown", handleClick);
+	}, [isDropdownOpen]);
 
 	const handleSignIn = async () => {
 		setIsLoadingPlex(true);
@@ -45,36 +62,56 @@ export default function Header() {
 						className={`flex flex-row items-center gap-4 transition-opacity duration-200 ease-in-out ${isLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}
 					>
 						{isAuthenticated && user ? (
-							<>
-								{user.thumb && (
+							<div className="relative" ref={dropdownRef}>
+								<button
+									type="button"
+									className={`cursor-pointer flex items-center p-0 rounded-full border-2 border-cyan-400 focus:outline-none ${isDropdownOpen ? "ring-2 ring-cyan-400" : ""}`}
+									onClick={() => setIsDropdownOpen((open) => !open)}
+									aria-haspopup="true"
+									aria-expanded={isDropdownOpen}
+								>
 									<img
 										src={user.thumb}
 										alt={user.username}
-										className="w-10 h-10 rounded-full border border-cyan-400"
+										className="w-10 h-10 rounded-full object-cover"
 									/>
-								)}
-								<span className="text-sm text-gray-300 whitespace-nowrap">
-									<span className="font-semibold text-white">
-										{user.username}
-									</span>
-								</span>
-								<button
-									type="button"
-									onClick={() => {
-										logout();
-										window.location.href = "/";
-									}}
-									className="flex items-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition-colors text-sm font-extrabold"
-								>
-									<LogOut className="w-4 h-4" />
-									Logout
 								</button>
-							</>
+								{isDropdownOpen && (
+									<div
+										className="absolute right-0 mt-2 w-64 bg-gray-900 border border-gray-700 rounded-xl shadow-xl z-30 min-w-50 text-white animate-fade-in"
+										tabIndex={-1}
+									>
+										<div className="px-6 pb-6 pt-2 border-b border-gray-800 flex flex-col gap-1">
+											<div className="text-center flex items-center gap-2 justify-center">
+												<span className="text-plex-gamboge/70 -mt-0.5">
+													Signed in with
+												</span>
+												<SiPlex className="w-10 h-10 text-plex-gamboge" />
+											</div>
+											<div className="font-semibold text-base">
+												{user.username}
+											</div>
+											<div className="text-xs text-gray-400">{user.email}</div>
+										</div>
+										<button
+											type="button"
+											onClick={() => {
+												logout();
+												window.location.href = "/";
+											}}
+											className="cursor-pointer w-full flex items-center gap-2 py-4 px-6 text-left text-sm text-red-400 hover:bg-gray-800 rounded-b-xl"
+										>
+											<LogOut className="w-4 h-4" />
+											Sign out
+										</button>
+									</div>
+								)}
+							</div>
 						) : (
 							<button
 								type="button"
 								onClick={handleSignIn}
-								className="flex items-center gap-2 px-4 py-2 bg-plex-gamboge hover:bg-plex-gamboge/80 rounded-lg transition-colors text-sm font-bold text-black"
+								className="tracking-tight uppercase flex items-center gap-2 px-4 py-2 bg-plex-gamboge hover:bg-plex-gamboge/80 rounded-lg transition-colors text-sm font-bold text-black"
 								disabled={isLoadingPlex}
 							>
 								<PlexChevron />

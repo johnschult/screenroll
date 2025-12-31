@@ -1,38 +1,63 @@
-import type { EnhancedMetadata } from "@/lib/plex-sessions";
+import { formatBandwidth, type EnhancedMetadata } from "@/lib/plex-sessions";
 import {
-	SiApple,
-	SiAppletv,
-	SiGooglechrome,
-	SiRoku,
+  SiApple,
+  SiAppletv,
+  SiGooglechrome,
+  SiRoku,
 } from "@icons-pack/react-simple-icons";
-import { Clock, Film, PauseCircle, PlayCircle, Tv } from "lucide-react";
+import {
+  Clock,
+  Cloud,
+  Film,
+  ListVideo,
+  Network,
+  SquarePause,
+  SquarePlay,
+  Tv,
+} from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
 const serverURL = import.meta.env?.VITE_PLEX_SERVER_URL as string;
 
-function getPlayerIcon(title: string) {
+export function getLocationIcon(location: string) {
+	const className = "w-3 h-3 text-gray-400";
+
+	if (location === "lan") {
+		return <Network className={className} />;
+	} else if (location === "wan") {
+		return <Cloud className={className} />;
+	}
+}
+
+function getPlayerIcon(platform: string) {
 	const baseClass = "w-6 h-6 text-gray-400";
 
-	switch (title) {
+	switch (platform) {
 		case "Apple TV":
 			return <SiAppletv className={baseClass} />;
 		case "iPhone":
 		case "iPad":
 			return (
 				<div className="flex items-center gap-1 text-gray-400">
-					<SiApple className="w-3 h-3" /> {title}{" "}
+					<SiApple className="w-3 h-3" /> {platform}{" "}
 				</div>
 			);
 		case "Roku":
-			return <SiRoku className={baseClass} />;
+			return <SiRoku className="w-8 h-8" />;
+		case "macos":
+			return (
+				<div className="flex items-center gap-1 text-gray-400">
+					<SiApple className="w-3 h-3" /> Plex for Mac
+				</div>
+			);
 		case "Chrome":
 			return (
 				<div className="flex items-center gap-1 text-gray-400">
-					<SiGooglechrome className="w-3 h-3" /> {title}{" "}
+					<SiGooglechrome className="w-3 h-3" /> {platform}{" "}
 				</div>
 			);
 		default:
-			return title;
+			return platform;
 	}
 }
 
@@ -78,78 +103,116 @@ export function Session(session: EnhancedMetadata) {
 					style={{ background: "#222" }}
 				/>
 			)}
-			<div className="p-4 flex flex-col flex-1">
+			<div className="p-4 flex flex-col flex-1 gap-4">
 				{session.type === "episode" ? (
-					<>
-						<div className="flex items-center mb-1">
+					<div className="flex flex-col gap-0">
+						<div className="flex items-center">
 							<h2 className="text-lg font-bold truncate flex-1">
-								{session.grandparentTitle}
-								{session.year && (
-									<span className="ml-2 text-gray-400 font-normal text-sm align-middle">
-										({session.year})
-									</span>
-								)}
+								<div className="flex items-center gap-2">
+									{session.grandparentTitle}
+									{session.year && (
+										<span className="text-gray-400 font-normal text-sm align-middle">
+											({session.year})
+										</span>
+									)}
+								</div>
 							</h2>
-							{typeIcon && <span className="ml-2">{typeIcon}</span>}
+							<div className="flex gap-2 items-center">
+								<span className="text-gray-400 text-xs tracking-tighter font-extrabold -mb-1">
+									{session.contentRating}
+								</span>
+								{typeIcon}
+							</div>
 						</div>
-						<p className="text-base text-gray-300 mb-0 truncate">
+						<div className="text-base text-gray-300 flex items-center gap-1.5">
+							<ListVideo className="w-4 h-4 inline-block" />
 							{session.title}
+							<span>&#8226;</span>
 							{typeof session.parentIndex === "number" &&
 								typeof session.index === "number" && (
-									<span className="ml-2 text-gray-400 text-xs align-middle">
+									<span className="text-gray-400 text-xs">
 										S{session.parentIndex} E{session.index}
 									</span>
 								)}
-						</p>
-					</>
-				) : (
-					<div className="flex items-center mb-2">
-						<h2 className="text-xl font-bold truncate flex-1">
-							{session.title}
-							{session.year && (
-								<span className="ml-2 text-gray-400 font-normal text-base align-middle">
-									({session.year})
-								</span>
-							)}
-						</h2>
-						{typeIcon && <span className="ml-2">{typeIcon}</span>}
+						</div>
 					</div>
-				)}
-				<div className="flex items-center gap-2 text-sm text-gray-300 mb-2">
-					{session.User?.title && <span>{session.User.title}</span>}
-					{session.Player?.title && (
-						<span>{getPlayerIcon(session.Player?.title)}</span>
-					)}
-					{session.Player?.state === "playing" && (
-						<PlayCircle className="w-5 h-5 text-green-400 ml-1" />
-					)}
-					{session.Player?.state === "paused" && (
-						<PauseCircle className="w-5 h-5 text-yellow-400 ml-1" />
-					)}
-				</div>
-			</div>
-			<div className="px-4 pb-3">
-				<div className="flex items-center gap-2">
-					{session.duration ? (
-						<span className="flex items-center text-xs text-gray-400 min-w-15">
-							<Clock className="w-4 h-4 mr-1" />
-							{formatDuration(session.duration)}
-						</span>
-					) : null}
-					<div className="flex-1">
-						<div className="w-full bg-gray-700 rounded-full h-4 relative overflow-hidden">
-							<div
-								className="bg-cyan-500 h-4 rounded-full transition-all duration-300 absolute top-0 left-0"
-								style={{ width: `${percent}%`, zIndex: 1 }}
-							></div>
-							<div className="absolute inset-0 flex items-center justify-center z-10">
-								<span
-									className={`text-xs font-semibold drop-shadow-sm ${percent >= 60 ? "text-cyan-900" : "text-white"}`}
-								>
-									{percent}%
+				) : (
+					<div className="flex flex-col gap-2">
+						<div className="flex items-center">
+							<h2 className="text-xl font-bold truncate flex-1">
+								<div className="flex items-center gap-2">
+									{session.title}
+									<span className="text-gray-400 font-normal text-base align-middle">
+										({session.year})
+									</span>
+								</div>
+							</h2>
+							<div className="flex gap-2 items-center">
+								<span className="text-gray-400 text-xs tracking-tighter font-extrabold">
+									{session.contentRating}
 								</span>
+								{typeIcon}
 							</div>
 						</div>
+						<span className="italic text-xs text-gray-300">
+							{session.tagline}
+						</span>
+					</div>
+				)}
+				<div className="flex flex-col gap-2">
+					<div className="flex items-center gap-1.5 font-semibold text-sm text-gray-300">
+						<img
+							src={session.User.thumb}
+							alt={session.User.title}
+							className="w-6 h-6 rounded-full object-cover"
+						/>
+						<span>{session.User.title}</span>
+						<div className="flex flex-1 items-center justify-center gap-1">
+							<span className="text-xs">
+								{getPlayerIcon(session.Player.platform)}
+							</span>
+							<span>&#8226;</span>
+							<span className="text-xs text-gray-400">
+								{session.Player?.title}
+							</span>
+						</div>
+						<div className="flex items-center justify-end gap-1">
+							{getLocationIcon(session.Session.location)}
+							<span className="text-xs text-gray-400">
+								{formatBandwidth(session.Session.bandwidth)}
+							</span>
+						</div>
+					</div>
+					<div className="flex items-center gap-2">
+						{session.Player?.state === "playing" && (
+							<SquarePlay className="w-5 h-5 text-green-600" />
+						)}
+						{session.Player?.state === "paused" && (
+							<SquarePause className="w-5 h-5 text-yellow-600" />
+						)}
+						<div className="flex-1">
+							<div className="w-full bg-gray-700 rounded-full h-4 relative overflow-hidden">
+								<div
+									className="bg-cyan-800 h-4 rounded-full transition-all duration-300 absolute top-0 left-0"
+									style={{ width: `${percent}%`, zIndex: 1 }}
+								></div>
+								<div className="absolute inset-0 flex items-center justify-center z-10">
+									<span
+										className={
+											"text-xs font-semibold drop-shadow-sm text-gray-200"
+										}
+									>
+										{percent}%
+									</span>
+								</div>
+							</div>
+						</div>
+						{session.duration ? (
+							<span className="flex items-center text-xs text-gray-400 min-w-15 gap-1">
+								<Clock className="w-4 h-4" />
+								{formatDuration(session.duration)}
+							</span>
+						) : null}
 					</div>
 				</div>
 			</div>

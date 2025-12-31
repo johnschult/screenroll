@@ -11,7 +11,6 @@ export const Route = createFileRoute("/now-playing")({
 
 function NowPlayingPage() {
 	const { accessToken: token } = useAuth();
-
 	const { data: sessions, isLoading, error } = useQuery(sessionsQuery(token));
 
 	if (isLoading)

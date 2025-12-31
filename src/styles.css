@@ -1,6 +1,17 @@
+/* Prevent Tailwind from scanning build artifacts in Docker */
+@source not "../.output/**/*";
+
 @font-face {
 	font-family: 'Plexeina';
 	src: url('/plexeina-regular-webfont.woff2') format('woff2');
+	font-weight: normal;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'DigitalSymbols';
+	src: url('/digitalsymbols-regular-webfont.woff2') format('woff2');
 	font-weight: normal;
 	font-style: normal;
 	font-display: swap;
@@ -144,5 +155,11 @@ code {
 	}
 	body {
 		@apply bg-background text-foreground;
+	}
+}
+
+@layer utilities {
+	.font-digitalSymbols {
+		font-family: 'DigitalSymbols', system-ui, sans-serif;
 	}
 }

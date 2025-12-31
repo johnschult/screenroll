@@ -1,19 +1,23 @@
-import { formatBandwidth, type EnhancedMetadata } from "@/lib/plex-sessions";
 import {
-  SiApple,
-  SiAppletv,
-  SiGooglechrome,
-  SiRoku,
+	formatBandwidth,
+	ratingGlyphs,
+	type EnhancedMetadata,
+} from "@/lib/plex-sessions";
+import {
+	SiApple,
+	SiAppletv,
+	SiGooglechrome,
+	SiRoku,
 } from "@icons-pack/react-simple-icons";
 import {
-  Clock,
-  Cloud,
-  Film,
-  ListVideo,
-  Network,
-  SquarePause,
-  SquarePlay,
-  Tv,
+	Clock,
+	Cloud,
+	Film,
+	ListVideo,
+	Network,
+	SquarePause,
+	SquarePlay,
+	Tv,
 } from "lucide-react";
 import { useAuth } from "../lib/auth-context";
 
@@ -33,9 +37,9 @@ function getPlayerIcon(platform: string) {
 	const baseClass = "w-6 h-6 text-gray-400";
 
 	switch (platform) {
-		case "Apple TV":
+		case "tvOS":
 			return <SiAppletv className={baseClass} />;
-		case "iPhone":
+		case "iOS":
 		case "iPad":
 			return (
 				<div className="flex items-center gap-1 text-gray-400">
@@ -59,6 +63,12 @@ function getPlayerIcon(platform: string) {
 		default:
 			return platform;
 	}
+}
+
+function getRatingGlyph(rating: string | null | undefined) {
+	if (!rating) return "";
+
+	return <span className="font-digitalSymbols">{ratingGlyphs[rating]}</span>;
 }
 
 export function Session(session: EnhancedMetadata) {
@@ -148,9 +158,7 @@ export function Session(session: EnhancedMetadata) {
 								</div>
 							</h2>
 							<div className="flex gap-2 items-center">
-								<span className="text-gray-400 text-xs tracking-tighter font-extrabold">
-									{session.contentRating}
-								</span>
+								{getRatingGlyph(session.contentRating)}
 								{typeIcon}
 							</div>
 						</div>
@@ -176,12 +184,14 @@ export function Session(session: EnhancedMetadata) {
 								{session.Player?.title}
 							</span>
 						</div>
-						<div className="flex items-center justify-end gap-1">
-							{getLocationIcon(session.Session.location)}
-							<span className="text-xs text-gray-400">
-								{formatBandwidth(session.Session.bandwidth)}
-							</span>
-						</div>
+						{session.Session.location && (
+							<div className="flex items-center justify-end gap-1">
+								{getLocationIcon(session.Session.location)}
+								<span className="text-xs text-gray-400">
+									{formatBandwidth(session.Session.bandwidth)}
+								</span>
+							</div>
+						)}
 					</div>
 					<div className="flex items-center gap-2">
 						{session.Player?.state === "playing" && (

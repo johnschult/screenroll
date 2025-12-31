@@ -26,11 +26,11 @@ function NowPlayingPage() {
 		<div className="p-6 flex flex-col">
 			{sessions?.length === 0 ? (
 				<div className="flex flex-1 items-center justify-center min-h-[85vh]">
-					<div className="flex items-center gap-2 font-semibold">
+					<div className="flex items-center gap-2 font-semibold text-xl">
 						<span className="text-gray-400">
 							No one is watching anything right now
 						</span>
-						<Moon className="w-6 h-6 text-gray-500" />
+						<Moon className="w-8 h-8 text-gray-500" />
 					</div>
 				</div>
 			) : (

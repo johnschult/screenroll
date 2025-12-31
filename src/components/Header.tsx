@@ -65,11 +65,11 @@ export default function Header() {
 				>
 					<Menu size={24} />
 				</button>
-				<h1 className="ml-4 text-2xl font-bold flex items-center gap-2">
-					<Clapperboard className="w-6 h-6 text-cyan-400" />
+				<h1 className="ml-4 flex items-center gap-2">
+					<Clapperboard className="w-8 h-8 text-cyan-400" />
 					<Link
 						to="/"
-						className="hover:text-cyan-400 transition-colors uppercase"
+						className="hover:text-cyan-400 transition-colors uppercase font-bebasNeue text-[33px] -mb-1"
 					>
 						ScreenRoll
 					</Link>

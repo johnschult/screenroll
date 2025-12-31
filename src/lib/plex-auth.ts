@@ -168,14 +168,46 @@ export async function plexLoginFlow({
 }) {
 	try {
 		const { pinId: newPinId, authUrl: url } = await initiatePlexLogin();
-		// Open Plex auth URL in a new popup window
-		const authWindow = window.open(url, "PlexAuth", "width=800,height=600");
-		// Poll for PIN validation
-		const accessToken = await exchangePinForToken(newPinId, 120);
+		// Center the Plex auth popup window
+		const popupWidth = 800;
+		const popupHeight = 700;
+		const left = window.screenX + (window.outerWidth - popupWidth) / 2;
+		const top = window.screenY + (window.outerHeight - popupHeight) / 2;
+		const windowFeatures = `width=${popupWidth},height=${popupHeight},left=${left},top=${top},resizable,scrollbars`;
+		const authWindow = window.open(url, "PlexAuth", windowFeatures);
+		let accessToken: string | null = null;
+		let cancelled = false;
+		// Poll for both PIN validation and window closure
+		await new Promise<void>((resolve) => {
+			const maxAttempts = 120;
+			let attempts = 0;
+			const interval = setInterval(async () => {
+				attempts++;
+				// Check if window is closed
+				if (authWindow?.closed) {
+					cancelled = true;
+					clearInterval(interval);
+					resolve();
+					return;
+				}
+				// Check for token
+				const token = await checkPlexPin(newPinId);
+				if (token) {
+					accessToken = token;
+					clearInterval(interval);
+					resolve();
+					return;
+				}
+				if (attempts >= maxAttempts) {
+					clearInterval(interval);
+					resolve();
+				}
+			}, 1000);
+		});
 		if (authWindow && !authWindow.closed) {
 			authWindow.close();
 		}
-		if (!accessToken) {
+		if (!accessToken || cancelled) {
 			if (setError) setError("Authentication timed out or was cancelled.");
 			return;
 		}

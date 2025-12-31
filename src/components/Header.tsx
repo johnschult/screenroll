@@ -32,6 +32,20 @@ export default function Header() {
 		return () => document.removeEventListener("mousedown", handleClick);
 	}, [isDropdownOpen]);
 
+	// Listen for Plex auth success message from popup
+	useEffect(() => {
+		function handlePlexAuthMessage(event: MessageEvent) {
+			// Only accept messages from our own origin
+			if (event.origin !== window.location.origin) return;
+			if (event.data && event.data.type === "plex-auth-success") {
+				// Trigger login flow again to complete sign-in
+				plexLoginFlow({ login });
+			}
+		}
+		window.addEventListener("message", handlePlexAuthMessage);
+		return () => window.removeEventListener("message", handlePlexAuthMessage);
+	}, [login]);
+
 	const handleSignIn = async () => {
 		setIsLoadingPlex(true);
 		try {

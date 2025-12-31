@@ -26,8 +26,8 @@ export interface PlexPlayer {
 }
 
 export interface PlexSession {
-	bandwidth: number;
-	location: string;
+	bandwidth?: number;
+	location?: string;
 }
 export interface EnhancedMetadata extends Metadata {
 	User: PlexUser;

@@ -184,7 +184,7 @@ export function Session(session: EnhancedMetadata) {
 								{session.Player?.title}
 							</span>
 						</div>
-						{session.Session.location && (
+						{session.Session.location && session.Session.bandwidth && (
 							<div className="flex items-center justify-end gap-1">
 								{getLocationIcon(session.Session.location)}
 								<span className="text-xs text-gray-400">

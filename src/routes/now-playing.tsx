@@ -16,8 +16,8 @@ function NowPlayingPage() {
 
 	if (isLoading)
 		return (
-			<div className="min-h-screen bg-gray-900 flex items-center justify-center">
-				<Loader className="w-12 h-12 text-cyan-400 animate-spin" />
+			<div className="min-h-[90vh] bg-gray-900 flex items-center justify-center">
+				<Loader className="w-10 h-10 text-cyan-400 animate-spin" />
 			</div>
 		);
 	if (error)

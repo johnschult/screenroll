@@ -9,15 +9,15 @@ function HomeOrDashboard() {
 
 	if (isLoading) {
 		return (
-			<div className="min-h-screen bg-gray-900 flex items-center justify-center">
-				<Loader className="w-12 h-12 text-cyan-400 animate-spin" />
+			<div className="min-h-[90vh] bg-gray-900 flex items-center justify-center">
+				<Loader className="w-10 h-10 text-cyan-400 animate-spin" />
 			</div>
 		);
 	}
 
 	if (!isAuthenticated || !user) {
 		return (
-			<div className="min-h-screen bg-linear-to-br from-gray-900 to-black text-white flex items-center justify-center p-4">
+			<div className="min-h-[90vh] bg-linear-to-br from-gray-900 to-black text-white flex items-center justify-center p-4">
 				<div className="max-w-2xl text-center">
 					<h1 className="text-5xl font-bold mb-4">ScreenRoll</h1>
 					<p className="text-xl text-gray-300 mb-8">
@@ -34,7 +34,7 @@ function HomeOrDashboard() {
 
 	// Dashboard content (from dashboard.tsx)
 	return (
-		<div className="min-h-screen bg-gray-900">
+		<div className="min-h-[90vh] bg-gray-900">
 			<div className="max-w-7xl mx-auto px-6 py-12">
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 					{/* Coming Soon Card: Now Playing */}

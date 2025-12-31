@@ -27,37 +27,58 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	const [accessToken, setAccessToken] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
 
-	// Initialize auth state from localStorage
+	// Initialize auth state from SQLite database via API
 	useEffect(() => {
-		const storedToken = localStorage.getItem("plexAccessToken");
-		const storedUser = localStorage.getItem("plexUser");
-
-		if (storedToken && storedUser) {
+		const restoreAuth = async () => {
 			try {
-				setAccessToken(storedToken);
-				setUser(JSON.parse(storedUser));
+				const response = await fetch("/api/auth");
+				if (!response.ok) {
+					setIsLoading(false);
+					return;
+				}
+
+				const data = await response.json();
+				if (data?.accessToken && data?.userData) {
+					setAccessToken(data.accessToken);
+					setUser(JSON.parse(data.userData));
+				}
 			} catch (error) {
 				console.error("Failed to restore auth state:", error);
-				localStorage.removeItem("plexAccessToken");
-				localStorage.removeItem("plexUser");
+			} finally {
+				setIsLoading(false);
 			}
-		}
+		};
 
-		setIsLoading(false);
+		restoreAuth();
 	}, []);
 
-	const login = (token: string, userData: PlexUser) => {
+	const login = async (token: string, userData: PlexUser) => {
 		setAccessToken(token);
 		setUser(userData);
-		localStorage.setItem("plexAccessToken", token);
-		localStorage.setItem("plexUser", JSON.stringify(userData));
+		try {
+			await fetch("/api/auth", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					accessToken: token,
+					userData: JSON.stringify(userData),
+				}),
+			});
+		} catch (error) {
+			console.error("Failed to save auth to database:", error);
+		}
 	};
 
-	const logout = () => {
+	const logout = async () => {
 		setAccessToken(null);
 		setUser(null);
-		localStorage.removeItem("plexAccessToken");
-		localStorage.removeItem("plexUser");
+		try {
+			await fetch("/api/auth", { method: "DELETE" });
+		} catch (error) {
+			console.error("Failed to delete auth from database:", error);
+		}
 		window.location.href = "/";
 	};
 

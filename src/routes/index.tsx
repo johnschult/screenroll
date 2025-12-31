@@ -82,26 +82,6 @@ function HomeOrDashboard() {
 						</button>
 					</div>
 				</div>
-				{/* User Info Card */}
-				<div className="mt-12 bg-gray-800 border border-gray-700 rounded-lg p-6">
-					<h3 className="text-lg font-bold text-white mb-4">
-						Account Information
-					</h3>
-					<div className="space-y-2 text-gray-300">
-						<p>
-							<span className="font-semibold">Username:</span> {user.username}
-						</p>
-						<p>
-							<span className="font-semibold">Email:</span> {user.email}
-						</p>
-						<p>
-							<span className="font-semibold">User ID:</span>{" "}
-							<code className="text-cyan-400 font-mono text-sm bg-gray-900 px-2 py-1 rounded">
-								{user.id}
-							</code>
-						</p>
-					</div>
-				</div>
 			</div>
 		</div>
 	);

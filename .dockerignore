@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+*.log
+*.md
+.env
+.vscode
+.idea
+*.swp
+*.swo
+*.DS_Store
+.output
+.tanstack

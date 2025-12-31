@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  screenroll:
+    build:
+      args:
+        VITE_PLEX_SERVER_URL: ${VITE_PLEX_SERVER_URL}
+      context: .
+    container_name: screenroll
+    ports:
+      - '3001:3000'
+    environment:
+      - NODE_ENV=production
+      - VITE_PLEX_SERVER_URL=${VITE_PLEX_SERVER_URL}
+    restart: unless-stopped

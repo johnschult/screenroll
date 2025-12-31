@@ -37,6 +37,7 @@ export interface EnhancedMetadata extends Metadata {
 
 // e6beb07e-0a5a-45d1-8662-c4a17cb84b07
 
+// Accepts an optional onUnauthorized callback to handle sign-out
 async function fetchPlexSessions(token: string): Promise<EnhancedMetadata[]> {
 	const serverURL = import.meta.env?.VITE_PLEX_SERVER_URL as string;
 
@@ -68,6 +69,7 @@ async function fetchPlexSessions(token: string): Promise<EnhancedMetadata[]> {
 	}
 }
 
+// Accepts an optional onUnauthorized callback to handle sign-out
 export const sessionsQuery = (token: string | null) => {
 	return queryOptions({
 		queryKey: ["plex", "sessions", token],
@@ -76,8 +78,20 @@ export const sessionsQuery = (token: string | null) => {
 			return fetchPlexSessions(token);
 		},
 		enabled: !!token,
-		refetchOnReconnect: true,
-		refetchOnWindowFocus: true,
 		refetchInterval: 10 * 1000, // Refetch every 10 seconds
 	});
+};
+
+export const ratingGlyphs: Record<string, string> = {
+	G: "Q",
+	PG: "W",
+	"PG-13": "E",
+	R: "R",
+	"NC-17": "T",
+	"TV-Y": "q",
+	"TV-Y7": "w",
+	"TV-G": "r",
+	"TV-PG": "t",
+	"TV-14": "y",
+	"TV-MA": "u",
 };

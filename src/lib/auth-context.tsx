@@ -58,6 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 		setUser(null);
 		localStorage.removeItem("plexAccessToken");
 		localStorage.removeItem("plexUser");
+		window.location.href = "/";
 	};
 
 	const checkAuth = async (): Promise<boolean> => {

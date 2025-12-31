@@ -1,3 +1,19 @@
+/**
+ * Validate Plex token by calling /user endpoint. Returns true if valid, false if not.
+ */
+export async function validatePlexToken(accessToken: string): Promise<boolean> {
+	try {
+		const response = await fetch(`${PLEX_API_URL}/user`, {
+			headers: {
+				"X-Plex-Token": accessToken,
+				Accept: "application/json",
+			},
+		});
+		return response.ok;
+	} catch {
+		return false;
+	}
+}
 import type { PlexUser } from "./auth-context";
 
 // Plex OAuth Configuration
@@ -69,6 +85,7 @@ export async function checkPlexPin(pinId: string): Promise<string | null> {
 			headers: {
 				Accept: "application/json",
 				"X-Plex-Client-Identifier": PLEX_CLIENT_ID,
+				"X-Plex-Product": PLEX_PRODUCT,
 			},
 		});
 

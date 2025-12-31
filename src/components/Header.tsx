@@ -1,4 +1,6 @@
+import { plexUserQuery } from "@/lib/plex-user";
 import { SiPlex } from "@icons-pack/react-simple-icons";
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Clapperboard, Image, LogOut, Menu, Settings, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -7,11 +9,14 @@ import { plexLoginFlow } from "../lib/plex-auth";
 import PlexChevron from "./PlexChevron";
 
 export default function Header() {
-	const { isAuthenticated, user, logout, login, isLoading } = useAuth();
+	const { isAuthenticated, user, logout, login, isLoading, accessToken } =
+		useAuth();
 	const [isOpen, setIsOpen] = useState(false);
 	const [isLoadingPlex, setIsLoadingPlex] = useState(false);
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 	const dropdownRef = useRef<HTMLDivElement>(null);
+
+	useQuery(plexUserQuery(accessToken, logout));
 
 	useEffect(() => {
 		if (!isDropdownOpen) return;

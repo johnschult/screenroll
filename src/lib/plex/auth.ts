@@ -1,3 +1,11 @@
+import type { PlexUser } from "@/lib/auth";
+
+// Plex OAuth Configuration
+const PLEX_CLIENT_ID = import.meta.env.VITE_PLEX_CLIENT_ID || "screenroll";
+const PLEX_PRODUCT = "ScreenRoll";
+const PLEX_API_URL = "https://plex.tv/api/v2";
+const PLEX_AUTH_URL = "https://app.plex.tv/auth";
+
 /**
  * Validate Plex token by calling /user endpoint. Returns true if valid, false if not.
  */
@@ -14,13 +22,6 @@ export async function validatePlexToken(accessToken: string): Promise<boolean> {
 		return false;
 	}
 }
-import type { PlexUser } from "./auth-context";
-
-// Plex OAuth Configuration
-const PLEX_CLIENT_ID = import.meta.env.VITE_PLEX_CLIENT_ID || "screenroll";
-const PLEX_PRODUCT = "ScreenRoll";
-const PLEX_API_URL = "https://plex.tv/api/v2";
-const PLEX_AUTH_URL = "https://app.plex.tv/auth";
 
 export interface PlexAuthConfig {
 	clientId: string;
@@ -155,6 +156,7 @@ export async function initiatePlexLogin(): Promise<{
 		authUrl,
 	};
 }
+
 /**
  * Shared Plex login flow for UI components
  * Usage: await plexLoginFlow({ login, setError })
@@ -250,3 +252,5 @@ export async function exchangePinForToken(
 		}, 1000); // Check every second
 	});
 }
+
+

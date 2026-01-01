@@ -1,12 +1,12 @@
-import { plexUserQuery } from "@/lib/plex-user";
+import { plexUserQuery } from "@/lib/plex/queries/user";
 import { SiPlex } from "@icons-pack/react-simple-icons";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Clapperboard, Image, LogOut, Menu, Settings, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useAuth } from "../lib/auth-context";
-import { plexLoginFlow } from "../lib/plex-auth";
-import PlexChevron from "./PlexChevron";
+import { useAuth } from "@/lib/auth";
+import { plexLoginFlow } from "@/lib/plex/auth";
+import PlexChevron from "@/components/PlexChevron";
 
 export default function Header() {
 	const { isAuthenticated, user, logout, login, isLoading, accessToken } =

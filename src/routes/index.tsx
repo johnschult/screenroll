@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader } from "lucide-react";
-import { useAuth } from "../lib/auth-context";
+import { useAuth } from "@/lib/auth";
 
 export const Route = createFileRoute("/")({ component: HomeOrDashboard });
 

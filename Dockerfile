@@ -27,7 +27,8 @@ RUN apk add --no-cache python3 make g++
 
 # Copy only what we need to run
 COPY --from=builder /app/package.json ./
-COPY --from=builder /app/.output ./.output
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/dist ./dist
 
 # Create data directory for SQLite
 RUN mkdir -p /app/data
@@ -39,5 +40,5 @@ EXPOSE 3000
 ENV DATA_DIR=/app/data
 
 # Start the app
-CMD ["node", ".output/server/index.mjs"]
+CMD ["node", "dist/server/server.js"]
 

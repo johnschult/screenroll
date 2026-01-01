@@ -1,12 +1,11 @@
 import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
-
-export interface PlexUser {
-	id: string;
-	email: string;
-	username: string;
-	thumb?: string;
-}
+import {
+	deleteAuthServerFn,
+	getAuthServerFn,
+	saveAuthServerFn,
+} from "@/lib/auth/server-fns";
+import type { PlexUser } from "@/lib/auth/types";
 
 export interface AuthContextType {
 	user: PlexUser | null;
@@ -27,20 +26,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 	const [accessToken, setAccessToken] = useState<string | null>(null);
 	const [isLoading, setIsLoading] = useState(true);
 
-	// Initialize auth state from SQLite database via API
 	useEffect(() => {
 		const restoreAuth = async () => {
 			try {
-				const response = await fetch("/api/auth");
-				if (!response.ok) {
-					setIsLoading(false);
-					return;
-				}
-
-				const data = await response.json();
+				const data = await getAuthServerFn();
 				if (data?.accessToken && data?.userData) {
 					setAccessToken(data.accessToken);
-					setUser(JSON.parse(data.userData));
+					setUser(JSON.parse(data.userData) as PlexUser);
 				}
 			} catch (error) {
 				console.error("Failed to restore auth state:", error);
@@ -56,16 +48,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 		setAccessToken(token);
 		setUser(userData);
 		try {
-			await fetch("/api/auth", {
-				method: "POST",
-				headers: {
-					"Content-Type": "application/json",
-				},
-				body: JSON.stringify({
-					accessToken: token,
-					userData: JSON.stringify(userData),
-				}),
-			});
+			await saveAuthServerFn({ data: { accessToken: token, userData } });
 		} catch (error) {
 			console.error("Failed to save auth to database:", error);
 		}
@@ -75,7 +58,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 		setAccessToken(null);
 		setUser(null);
 		try {
-			await fetch("/api/auth", { method: "DELETE" });
+			await deleteAuthServerFn();
 		} catch (error) {
 			console.error("Failed to delete auth from database:", error);
 		}
@@ -88,7 +71,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 		}
 
 		try {
-			// Verify token is still valid by calling Plex API
 			const response = await fetch("https://plex.tv/api/v2/user", {
 				headers: {
 					"X-Plex-Token": accessToken,
@@ -128,3 +110,5 @@ export const useAuth = () => {
 	}
 	return context;
 };
+
+

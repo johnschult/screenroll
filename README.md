@@ -48,10 +48,19 @@ pnpm build
 src/
 ├── routes/          # File-based routes
 ├── components/      # Reusable UI components
-├── lib/            # Utility functions
-├── styles/         # Global styles
+├── lib/             # App domains + shared utilities
+│   ├── auth/        # Auth context + server functions + types
+│   ├── plex/        # Plex auth + queries
+│   └── db/          # SQLite/Drizzle client + repositories + schema
+├── styles.css       # Global styles
 └── integrations/   # Third-party integrations
 ```
+
+## Production
+
+After `pnpm build`, the production server entrypoint is:
+
+- `dist/server/server.js`
 
 ## Contributing
 

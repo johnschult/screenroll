@@ -1,8 +1,9 @@
+import { useAuth } from "@/lib/auth";
 import {
 	formatBandwidth,
 	ratingGlyphs,
 	type EnhancedMetadata,
-} from "@/lib/plex-sessions";
+} from "@/lib/plex/queries/sessions";
 import {
 	SiApple,
 	SiAppletv,
@@ -19,7 +20,6 @@ import {
 	SquarePlay,
 	Tv,
 } from "lucide-react";
-import { useAuth } from "../lib/auth-context";
 
 const serverURL = import.meta.env?.VITE_PLEX_SERVER_URL as string;
 
@@ -96,20 +96,26 @@ export function Session(session: EnhancedMetadata) {
 	}
 
 	const { accessToken: token } = useAuth();
-	const artUrl = session.art
+	let artUrl = session.art
 		? `${serverURL}${session.art}?X-Plex-Token=${token}`
 		: null;
 
+	if (!artUrl) {
+		artUrl = session.grandparentThumb ?? null;
+	}
+
+	const grandparentTitleLength = session.grandparentTitle?.length ?? 0;
+
 	return (
 		<div
-			key={session.key}
+			key={session.index}
 			className="bg-gray-900 text-white mb-4 p-0 border border-gray-700 rounded-xl shadow-lg w-full mx-auto flex flex-col justify-between relative overflow-hidden"
 		>
 			{artUrl && (
 				<img
 					src={artUrl}
 					alt="Art"
-					className="w-full h-40 object-cover object-top border-b border-gray-700"
+					className="w-full h-60 object-cover object-top border-b border-gray-700"
 					style={{ background: "#222" }}
 				/>
 			)}
@@ -117,7 +123,9 @@ export function Session(session: EnhancedMetadata) {
 				{session.type === "episode" ? (
 					<div className="flex flex-col gap-0">
 						<div className="flex items-center">
-							<h2 className="text-lg font-bold truncate flex-1">
+							<h2
+								className={`${grandparentTitleLength > 20 ? "text-base" : "text-lg"} font-bold truncate flex-1`}
+							>
 								<div className="flex items-center gap-2">
 									{session.grandparentTitle}
 									{session.year && (
@@ -134,17 +142,23 @@ export function Session(session: EnhancedMetadata) {
 								{typeIcon}
 							</div>
 						</div>
-						<div className="text-base text-gray-300 flex items-center gap-1.5">
-							<ListVideo className="w-4 h-4 inline-block" />
-							{session.title}
-							<span>&#8226;</span>
-							{typeof session.parentIndex === "number" &&
-								typeof session.index === "number" && (
-									<span className="text-gray-400 text-xs">
-										S{session.parentIndex} E{session.index}
-									</span>
-								)}
-						</div>
+						{session.live === "1" ? (
+							<div className="w-fit mt-1 uppercase inline-flex items-center rounded-md bg-green-400/10 px-2 py-1 text-xs font-medium text-green-400 inset-ring inset-ring-green-500/20">
+								live
+							</div>
+						) : (
+							<div className="text-base text-gray-300 flex items-center gap-1.5">
+								<ListVideo className="w-4 h-4 inline-block" />
+								{session.title}
+								<span>&#8226;</span>
+								{typeof session.parentIndex === "number" &&
+									typeof session.index === "number" && (
+										<span className="text-gray-400 text-xs">
+											S{session.parentIndex} E{session.index}
+										</span>
+									)}
+							</div>
+						)}
 					</div>
 				) : (
 					<div className="flex flex-col gap-2">
@@ -177,7 +191,7 @@ export function Session(session: EnhancedMetadata) {
 						<span>{session.User.title}</span>
 						<div className="flex flex-1 items-center justify-center gap-1">
 							<span className="text-xs">
-								{getPlayerIcon(session.Player.platform)}
+								{getPlayerIcon(session.Player.platform ?? "")}
 							</span>
 							<span>&#8226;</span>
 							<span className="text-xs text-gray-400">

@@ -1,9 +1,9 @@
-import { useAuth } from "@/lib/auth-context";
-import { sessionsQuery } from "@/lib/plex-sessions";
+import { Session } from "@/components/Session";
+import { useAuth } from "@/lib/auth";
+import { sessionsQuery } from "@/lib/plex/queries/sessions";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Loader, Moon } from "lucide-react";
-import { Session } from "../components/Session";
 
 export const Route = createFileRoute("/now-playing")({
 	component: NowPlayingPage,
@@ -35,9 +35,10 @@ function NowPlayingPage() {
 				</div>
 			) : (
 				<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-					{sessions?.map((session) => (
-						<Session key={session.key} {...session} />
-					))}
+					{sessions?.map((session) => {
+						delete session.key;
+						return <Session key={session.index} {...session} />;
+					})}
 				</div>
 			)}
 		</div>

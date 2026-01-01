@@ -1,5 +1,5 @@
 import { queryOptions } from "@tanstack/react-query";
-import type { PlexUser } from "./auth-context";
+import type { PlexUser } from "@/lib/auth";
 
 export async function fetchPlexUser(token: string): Promise<PlexUser> {
 	const response = await fetch("https://plex.tv/api/v2/user", {
@@ -52,3 +52,5 @@ export const plexUserQuery = (token: string | null, logout: () => void) => {
 		refetchInterval: 30000, // every 30 seconds
 	});
 };
+
+

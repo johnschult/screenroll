@@ -1,3 +1,4 @@
+import type { Player } from "@/lib/db";
 import { PlexAPI } from "@lukehagar/plexjs";
 import type { Metadata } from "@lukehagar/plexjs/sdk/models/operations";
 import { queryOptions } from "@tanstack/react-query";
@@ -14,28 +15,18 @@ export interface PlexUser {
 	thumb: string;
 }
 
-export interface PlexPlayer {
-	address: string;
-	device: string;
-	platform: string;
-	state: "playing" | "paused" | "buffering";
-	title: string;
-	product: string;
-	local: boolean;
-	userID: number;
-}
+// {"json":{"address":"192.168.68.92","device":"Apple TV","machineIdentifier":"F9206776-D8D2-4EA7-8C52-83CBF0A741D1","model":"11,1","platform":"tvOS","platformVersion":"26.3","playbackId":"90074A79-BDB6-4438-B589-0B1762B8EF0C","playbackSessionId":"EE984B63-1B8F-4CF9-869A-7DF2AE5E5E63","product":"Plex for Apple TV","profile":"tvOS","remotePublicAddress":"24.98.132.96","state":"playing","title":"Apple TV","vendor":"Apple","version":"8.45","local":true,"relayed":false,"secure":true,"userID":1}}
 
 export interface PlexSession {
 	bandwidth?: number;
 	location?: string;
 }
 export interface EnhancedMetadata extends Metadata {
+	live?: string;
 	User: PlexUser;
-	Player: PlexPlayer;
+	Player: Player;
 	Session: PlexSession;
 }
-
-// e6beb07e-0a5a-45d1-8662-c4a17cb84b07
 
 // Accepts an optional onUnauthorized callback to handle sign-out
 async function fetchPlexSessions(token: string): Promise<EnhancedMetadata[]> {
@@ -48,9 +39,13 @@ async function fetchPlexSessions(token: string): Promise<EnhancedMetadata[]> {
 
 	try {
 		const result = await plexAPI.status.listSessions();
-		return (
-			(result.object?.mediaContainer?.metadata as EnhancedMetadata[]) || []
-		);
+		const sessions = result.object?.mediaContainer
+			?.metadata as EnhancedMetadata[];
+		sessions.forEach(async (session) => {
+			console.log("upserting player", session.Player);
+			// await upsertPlayer(session.Player);
+		});
+		return sessions || [];
 	} catch (err: unknown) {
 		if (
 			(typeof err === "object" &&

@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.3.10/schema.json",
 	"vcs": {
 		"enabled": false,
 		"clientKind": "git",
@@ -8,6 +8,7 @@
 	"files": {
 		"ignoreUnknown": false,
 		"includes": [
+			"**/*.ts",
 			"**/src/**/*",
 			"**/.vscode/**/*",
 			"**/index.html",
@@ -18,7 +19,7 @@
 	},
 	"formatter": {
 		"enabled": true,
-		"indentStyle": "tab"
+		"useEditorconfig": false
 	},
 	"assist": { "actions": { "source": { "organizeImports": "off" } } },
 	"linter": {
@@ -29,7 +30,17 @@
 	},
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "double"
+			"quoteStyle": "single",
+			"arrowParentheses": "always",
+			"semicolons": "asNeeded",
+			"trailingCommas": "es5",
+			"indentStyle": "space",
+			"indentWidth": 2
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	}
 }

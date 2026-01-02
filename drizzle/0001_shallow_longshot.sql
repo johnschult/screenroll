@@ -1,0 +1,1 @@
+ALTER TABLE `players` ADD `friendly_name` text;

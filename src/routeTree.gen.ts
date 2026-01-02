@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PlayersRouteImport } from './routes/players'
 import { Route as NowPlayingRouteImport } from './routes/now-playing'
 import { Route as DesignPosterRouteImport } from './routes/design-poster'
 import { Route as CustomizeDisplayRouteImport } from './routes/customize-display'
@@ -16,6 +17,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as Auth_layoutRouteImport } from './routes/auth/__layout'
 
+const PlayersRoute = PlayersRouteImport.update({
+  id: '/players',
+  path: '/players',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NowPlayingRoute = NowPlayingRouteImport.update({
   id: '/now-playing',
   path: '/now-playing',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/customize-display': typeof CustomizeDisplayRoute
   '/design-poster': typeof DesignPosterRoute
   '/now-playing': typeof NowPlayingRoute
+  '/players': typeof PlayersRoute
   '/auth': typeof Auth_layoutRoute
   '/auth/callback': typeof AuthCallbackRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/customize-display': typeof CustomizeDisplayRoute
   '/design-poster': typeof DesignPosterRoute
   '/now-playing': typeof NowPlayingRoute
+  '/players': typeof PlayersRoute
   '/auth': typeof Auth_layoutRoute
   '/auth/callback': typeof AuthCallbackRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/customize-display': typeof CustomizeDisplayRoute
   '/design-poster': typeof DesignPosterRoute
   '/now-playing': typeof NowPlayingRoute
+  '/players': typeof PlayersRoute
   '/auth/__layout': typeof Auth_layoutRoute
   '/auth/callback': typeof AuthCallbackRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/customize-display'
     | '/design-poster'
     | '/now-playing'
+    | '/players'
     | '/auth'
     | '/auth/callback'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/customize-display'
     | '/design-poster'
     | '/now-playing'
+    | '/players'
     | '/auth'
     | '/auth/callback'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/customize-display'
     | '/design-poster'
     | '/now-playing'
+    | '/players'
     | '/auth/__layout'
     | '/auth/callback'
   fileRoutesById: FileRoutesById
@@ -104,12 +116,20 @@ export interface RootRouteChildren {
   CustomizeDisplayRoute: typeof CustomizeDisplayRoute
   DesignPosterRoute: typeof DesignPosterRoute
   NowPlayingRoute: typeof NowPlayingRoute
+  PlayersRoute: typeof PlayersRoute
   Auth_layoutRoute: typeof Auth_layoutRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/players': {
+      id: '/players'
+      path: '/players'
+      fullPath: '/players'
+      preLoaderRoute: typeof PlayersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/now-playing': {
       id: '/now-playing'
       path: '/now-playing'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CustomizeDisplayRoute: CustomizeDisplayRoute,
   DesignPosterRoute: DesignPosterRoute,
   NowPlayingRoute: NowPlayingRoute,
+  PlayersRoute: PlayersRoute,
   Auth_layoutRoute: Auth_layoutRoute,
   AuthCallbackRoute: AuthCallbackRoute,
 }

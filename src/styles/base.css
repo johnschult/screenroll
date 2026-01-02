@@ -1,6 +1,6 @@
 html,
 body {
-	font-family: 'Segoe UI', 'Open Sans', system-ui, sans-serif;
+	font-family: "Segoe UI", "Open Sans", system-ui, sans-serif;
 }
 
 body {
@@ -10,8 +10,6 @@ body {
 }
 
 code {
-	font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-		monospace;
+	font-family:
+		source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
 }
-
-

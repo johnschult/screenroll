@@ -1,3 +1,1 @@
-export * from "@/lib/plex/auth";
-
-
+export * from '@/lib/plex/auth'

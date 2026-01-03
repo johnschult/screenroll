@@ -1,0 +1,8 @@
+@layer utilities {
+	.font-digitalSymbols {
+		font-family: "DigitalSymbols", system-ui, sans-serif;
+	}
+	.font-bebasNeue {
+		font-family: "Bebas Neue", system-ui, sans-serif;
+	}
+}

@@ -1,0 +1,15 @@
+html,
+body {
+	font-family: "Segoe UI", "Open Sans", system-ui, sans-serif;
+}
+
+body {
+	@apply m-0;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+code {
+	font-family:
+		source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}

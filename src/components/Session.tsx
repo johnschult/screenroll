@@ -195,7 +195,7 @@ function ProgressBar(session: EnhancedMetadata) {
 
               {/* centered label */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="text-cyan-300 font-semibold text-xs">
+                <span className="text-cyan-200 font-semibold text-xs">
                   {percent}%
                 </span>
               </div>
@@ -217,15 +217,15 @@ export const Session = ({ session }: { session: EnhancedMetadata }) => {
   const imageUrl = getImageUrl(session)
 
   return (
-    <div className="w-full aspect-2/3 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 ease-in-out group relative">
+    <div className="w-full aspect-2/3 rounded-lg shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 ease-in-out group relative">
       {/* Image */}
       <div
-        className="w-full h-full bg-cover bg-center"
+        className="w-full h-full bg-cover bg-center rounded-lg"
         style={{ backgroundImage: `url(${imageUrl})` }}
       />
 
       {/* Gradient */}
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/80 z-10" />
+      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-black via-black/80 z-10 rounded-lg" />
 
       {/* Text */}
       <div className="absolute inset-0 z-20 flex flex-col justify-end p-3 group-hover:p-4 transition-all gap-1">

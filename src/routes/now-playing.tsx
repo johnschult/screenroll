@@ -1,4 +1,4 @@
-import { Session } from '@/components/Session'
+import { Session } from '@/components/session'
 import { useAuth } from '@/lib/auth'
 import { sessionsQuery } from '@/lib/plex/queries/sessions'
 import { keyFromGuid } from '@/lib/utils/plex'
@@ -38,7 +38,13 @@ function NowPlayingPage() {
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 auto-rows-fr">
           {sessions?.map((session) => {
-            return <Session key={keyFromGuid(session.guid)} session={session} />
+            const { key, ...sessionWithoutKey } = session
+            return (
+              <Session
+                key={keyFromGuid(session.guid)}
+                session={sessionWithoutKey}
+              />
+            )
           })}
         </div>
       )}

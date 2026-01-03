@@ -1,4 +1,4 @@
-import PlexChevron from '@/components/PlexChevron'
+import PlexChevron from '@/components/icons/plex-chevron'
 import { useAuth } from '@/lib/auth'
 import { plexLoginFlow } from '@/lib/plex/auth'
 import { plexUserQuery } from '@/lib/plex/queries/user'

@@ -1,4 +1,4 @@
-import { getPlayerIcon } from '@/components/Session'
+import { getPlayerIcon } from '@/components/session'
 import type { Player } from '@/lib/db/repositories/plex/players'
 import { playersQuery } from '@/lib/plex/queries/players'
 import { useQuery } from '@tanstack/react-query'

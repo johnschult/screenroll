@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS `auth` (
 	`created_at` text DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` text DEFAULT CURRENT_TIMESTAMP
 );
---> statement-breakpoint
+
 CREATE TABLE IF NOT EXISTS `players` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
 	`player_identifier` text NOT NULL,
@@ -27,5 +27,5 @@ CREATE TABLE IF NOT EXISTS `players` (
 	`created_at` text DEFAULT CURRENT_TIMESTAMP,
 	`updated_at` text DEFAULT CURRENT_TIMESTAMP
 );
---> statement-breakpoint
+
 CREATE UNIQUE INDEX `players_player_identifier_unique` ON `players` (`player_identifier`);

@@ -26,6 +26,22 @@ pnpm dev
 
 The app will start at `http://localhost:3000`.
 
+### Security / auth storage (recommended)
+
+ScreenRoll stores the Plex auth token in SQLite so it can restore your session.
+To avoid storing it in plaintext, set `AUTH_ENCRYPTION_KEY` (server-side env var).
+
+Example:
+
+```bash
+export AUTH_ENCRYPTION_KEY="$(openssl rand -base64 32)"
+pnpm dev
+```
+
+- If `AUTH_ENCRYPTION_KEY` is set, the token (and stored user JSON) are **encrypted at rest** in the DB.
+- If it is not set, values are stored as plaintext (backwards-compatible with existing DBs).
+- If you enable it later, existing plaintext rows are automatically upgraded to encrypted form on the next read.
+
 ### Building
 
 ```bash

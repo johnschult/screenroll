@@ -6,7 +6,7 @@ export default {
   dbCredentials: {
     url: './data/screenroll.db',
   },
-  	out: './drizzle',
+  out: './drizzle',
   verbose: true,
   strict: true,
 } satisfies Config

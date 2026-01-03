@@ -1,9 +1,6 @@
 import { useAuth } from '@/lib/auth'
-import { episodeRatingQuery } from '@/lib/plex/queries/episode-rating'
 import {
   formatBandwidth,
-  ratingGlyphs,
-  type ContentRating,
   type EnhancedMetadata,
 } from '@/lib/plex/queries/sessions'
 import { getLocationIcon } from '@/lib/utils/icons'
@@ -13,7 +10,6 @@ import {
   SiGooglechrome,
   SiRoku,
 } from '@icons-pack/react-simple-icons'
-import { useQuery } from '@tanstack/react-query'
 import {
   Clock,
   ListVideo,
@@ -56,12 +52,6 @@ export function getPlayerIcon(platform: string) {
   }
 }
 
-function getRatingGlyph(rating?: ContentRating) {
-  if (!rating) return null
-
-  return <span className="font-digitalSymbols">{ratingGlyphs[rating]}</span>
-}
-
 function formatDuration(ms: number) {
   if (!ms || Number.isNaN(ms)) return null
   const totalSeconds = Math.floor(ms / 1000)
@@ -95,11 +85,6 @@ const getImageUrl = (session: EnhancedMetadata) => {
 }
 
 function Episode(session: EnhancedMetadata) {
-  const { accessToken: token } = useAuth()
-  const { data: episodeRating } = useQuery(
-    episodeRatingQuery(token, session.ratingKey ?? null)
-  )
-
   return (
     <div className="flex flex-col gap-0">
       {session.live !== '1' &&
@@ -108,9 +93,6 @@ function Episode(session: EnhancedMetadata) {
           <div className="flex flex-col">
             <div className="flex items-center">
               <h3 className="flex-1 text-base font-bold">{session.title}</h3>
-              <div className="font-digitalSymbols text-base">
-                {episodeRating && ratingGlyphs[episodeRating as ContentRating]}
-              </div>
             </div>
             <div className="flex items-center gap-2">
               <ListVideo className="w-4 h-4" />
@@ -206,7 +188,7 @@ function ProgressBar(session: EnhancedMetadata) {
               <div className="bg-cyan-900 h-4 rounded-full overflow-hidden">
                 {/* fill */}
                 <div
-                  className="bg-cyan-00 h-4 rounded-full transition-all duration-300"
+                  className="bg-cyan-600 h-4 rounded-full transition-all duration-300"
                   style={{ width: `${percent}%` }}
                 />
               </div>
@@ -231,7 +213,7 @@ function ProgressBar(session: EnhancedMetadata) {
   )
 }
 
-const SessionCard = ({ session }: { session: EnhancedMetadata }) => {
+export const Session = ({ session }: { session: EnhancedMetadata }) => {
   const imageUrl = getImageUrl(session)
 
   return (
@@ -252,8 +234,4 @@ const SessionCard = ({ session }: { session: EnhancedMetadata }) => {
       </div>
     </div>
   )
-}
-
-export function Session(session: EnhancedMetadata) {
-  return <SessionCard session={session} />
 }
